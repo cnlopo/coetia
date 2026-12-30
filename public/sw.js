@@ -1,0 +1,22 @@
+// Aumente a versão a cada publicação para os celulares baixarem os arquivos novos.
+const VERSAO = 'coetia-v2';
+const ARQUIVOS = ['./', 'style.css', 'app.js', 'manifest.webmanifest',
+  'fonts/inter-500.woff2', 'fonts/inter-600.woff2',
+  ...['habitos', 'financeiro', 'academia', 'estilo', 'corrida'].map((n) => `img/${n}.webp`),
+  ...['icon-192', 'icon-512', 'maskable-512', 'apple-touch-icon'].map((n) => `icons/${n}.png`),
+  ...["streamline-ultimate--light-mode-bright-dark-bold", "boxicons--menu-right", "ci--close-lg", "akar-icons--chevron-left"].map((n) => `icons/${n}.svg`)];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSAO)
+    .then((c) => c.addAll(ARQUIVOS.map((a) => new Request(a, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO).map((n) => caches.delete(n))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request)));
+});
