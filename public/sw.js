@@ -1,6 +1,6 @@
 // Aumente a versão a cada publicação para os celulares baixarem os arquivos novos.
-const VERSAO = 'coetia-v2';
-const ARQUIVOS = ['./', 'style.css', 'app.js', 'db.js', 'menu.js',
+const VERSAO = 'coetia-v3';
+const ARQUIVOS = ['./', 'style.css', 'app.js', 'db.js', 'menu.js', 'habitos.js', 'icons/akar-icons--plus.svg',
   ...["akar-icons--heart", "codex--money", "kineticons--dumbbell", "fluent--clothes-hanger-16-filled", "fluent-emoji-high-contrast--running-shoe", "basil--file-upload-outline", "akar-icons--history", "akar-icons--trash-can", "akar-icons--star", "uix-solid--developer-team"].map((n) => `icons/${n}.svg`), 'manifest.webmanifest',
   'fonts/inter-500.woff2', 'fonts/inter-600.woff2',
   ...['habitos', 'financeiro', 'academia', 'estilo', 'corrida'].map((n) => `img/${n}.webp`),

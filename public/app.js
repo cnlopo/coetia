@@ -1,4 +1,5 @@
 const ICONES = {
+  "mais": "akar-icons--plus",
   "habitos": "akar-icons--heart",
   "financeiro": "codex--money",
   "academia": "kineticons--dumbbell",
@@ -32,17 +33,20 @@ const botao = (icone, rotulo, acao) =>
   `<button class="botao" data-acao="${acao}" aria-label="${rotulo}"><span class="icone" style="--icone:url(icons/${ICONES[icone]}.svg)"></span></button>`;
 
 function desenhar() {
-  const rota = location.hash.slice(2);
+  const [rota, pagina] = location.hash.slice(2).split('/');
   const modulo = MODULOS.find(([id]) => id === rota);
   const tema = botao('tema', 'Alternar tema', 'tema');
 
   $('esq').innerHTML = modulo ? botao('voltar', 'Voltar', 'voltar') : tema;
-  $('dir').innerHTML = modulo ? '' : rota === 'menu'
+  $('dir').innerHTML = rota === 'menu'
     ? botao('fechar', 'Fechar menu', 'voltar')
     : botao('menu', 'Abrir menu', 'menu');
 
   if (rota === 'menu') {
     $('pagina').innerHTML = desenharMenu();
+  } else if (rota === 'habitos') {
+    $('pagina').innerHTML = '';
+    abrirHabitos(pagina);
   } else if (modulo) {
     $('pagina').innerHTML = `<h2>${modulo[1]}</h2><p>Esta página chega em uma próxima entrega.</p>`;
   } else {
