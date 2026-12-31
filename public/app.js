@@ -1,4 +1,14 @@
 const ICONES = {
+  "habitos": "akar-icons--heart",
+  "financeiro": "codex--money",
+  "academia": "kineticons--dumbbell",
+  "estilo": "fluent--clothes-hanger-16-filled",
+  "corrida": "fluent-emoji-high-contrast--running-shoe",
+  "backup": "basil--file-upload-outline",
+  "restaurar": "akar-icons--history",
+  "excluir": "akar-icons--trash-can",
+  "avaliar": "akar-icons--star",
+  "sobre": "uix-solid--developer-team",
   "tema": "streamline-ultimate--light-mode-bright-dark-bold",
   "menu": "boxicons--menu-right",
   "fechar": "ci--close-lg",
@@ -15,6 +25,9 @@ const MODULOS = [
 const $ = (id) => document.getElementById(id);
 let navegou = false;
 
+const icone = (nome) =>
+  `<span class="icone" style="--icone:url(icons/${ICONES[nome]}.svg)"></span>`;
+
 const botao = (icone, rotulo, acao) =>
   `<button class="botao" data-acao="${acao}" aria-label="${rotulo}"><span class="icone" style="--icone:url(icons/${ICONES[icone]}.svg)"></span></button>`;
 
@@ -28,8 +41,10 @@ function desenhar() {
     ? botao('fechar', 'Fechar menu', 'voltar')
     : botao('menu', 'Abrir menu', 'menu');
 
-  if (modulo || rota === 'menu') {
-    $('pagina').innerHTML = `<h2>${modulo ? modulo[1] : 'Menu'}</h2><p>Esta página chega em uma próxima entrega.</p>`;
+  if (rota === 'menu') {
+    $('pagina').innerHTML = desenharMenu();
+  } else if (modulo) {
+    $('pagina').innerHTML = `<h2>${modulo[1]}</h2><p>Esta página chega em uma próxima entrega.</p>`;
   } else {
     $('pagina').innerHTML = '<nav class="cards">' + MODULOS.map(([id, nome, foco]) =>
       `<a class="card" href="#/${id}"><img src="img/${id}.webp" alt="" style="object-position:${foco}"><span>${nome}</span></a>`

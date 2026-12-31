@@ -1,6 +1,7 @@
 // Aumente a versão a cada publicação para os celulares baixarem os arquivos novos.
 const VERSAO = 'coetia-v2';
-const ARQUIVOS = ['./', 'style.css', 'app.js', 'manifest.webmanifest',
+const ARQUIVOS = ['./', 'style.css', 'app.js', 'db.js', 'menu.js',
+  ...["akar-icons--heart", "codex--money", "kineticons--dumbbell", "fluent--clothes-hanger-16-filled", "fluent-emoji-high-contrast--running-shoe", "basil--file-upload-outline", "akar-icons--history", "akar-icons--trash-can", "akar-icons--star", "uix-solid--developer-team"].map((n) => `icons/${n}.svg`), 'manifest.webmanifest',
   'fonts/inter-500.woff2', 'fonts/inter-600.woff2',
   ...['habitos', 'financeiro', 'academia', 'estilo', 'corrida'].map((n) => `img/${n}.webp`),
   ...['icon-192', 'icon-512', 'maskable-512', 'apple-touch-icon'].map((n) => `icons/${n}.png`),
@@ -13,7 +14,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO).map((n) => caches.delete(n))))
+    .then((nomes) => Promise.all(nomes.filter((n) => n.startsWith('coetia-') && n !== VERSAO).map((n) => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
