@@ -1,7 +1,14 @@
 const ICONES = {
+  "ver": "biskit--eye",
+  "verNao": "biskit--eye-off",
+  "entrada": "ant-design--rise-outlined",
+  "saida": "ant-design--fall-outlined",
+  "abrir": "akar-icons--chevron-down",
+  "recolher": "akar-icons--chevron-up",
   "mais": "akar-icons--plus",
   "habitos": "akar-icons--heart",
-  "financeiro": "codex--money",
+  "financeiro": "boxicons--dollar",
+  "inicio": "ant-design--home-outlined",
   "academia": "kineticons--dumbbell",
   "estilo": "fluent--clothes-hanger-16-filled",
   "corrida": "fluent-emoji-high-contrast--running-shoe",
@@ -47,6 +54,9 @@ function desenhar() {
   } else if (rota === 'habitos') {
     $('pagina').innerHTML = '';
     abrirHabitos(pagina);
+  } else if (rota === 'financeiro') {
+    $('pagina').innerHTML = '';
+    abrirFinanceiro(pagina);
   } else if (modulo) {
     $('pagina').innerHTML = `<h2>${modulo[1]}</h2><p>Esta página chega em uma próxima entrega.</p>`;
   } else {

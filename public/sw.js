@@ -1,7 +1,8 @@
 // Aumente a versão a cada publicação para os celulares baixarem os arquivos novos.
-const VERSAO = 'coetia-v3';
-const ARQUIVOS = ['./', 'style.css', 'app.js', 'db.js', 'menu.js', 'habitos.js', 'icons/akar-icons--plus.svg',
-  ...["akar-icons--heart", "codex--money", "kineticons--dumbbell", "fluent--clothes-hanger-16-filled", "fluent-emoji-high-contrast--running-shoe", "basil--file-upload-outline", "akar-icons--history", "akar-icons--trash-can", "akar-icons--star", "uix-solid--developer-team"].map((n) => `icons/${n}.svg`), 'manifest.webmanifest',
+const VERSAO = 'coetia-v10';
+const ARQUIVOS = ['./', 'style.css', 'app.js', 'db.js', 'menu.js', 'habitos.js', 'financeiro.js',
+  ...['biskit--eye', 'biskit--eye-off', 'ant-design--rise-outlined', 'ant-design--fall-outlined', 'akar-icons--chevron-down', 'akar-icons--chevron-up'].map((n) => `icons/${n}.svg`), 'icons/akar-icons--plus.svg',
+  ...["akar-icons--heart", "boxicons--dollar", "ant-design--home-outlined", "kineticons--dumbbell", "fluent--clothes-hanger-16-filled", "fluent-emoji-high-contrast--running-shoe", "basil--file-upload-outline", "akar-icons--history", "akar-icons--trash-can", "akar-icons--star", "uix-solid--developer-team"].map((n) => `icons/${n}.svg`), 'manifest.webmanifest',
   'fonts/inter-500.woff2', 'fonts/inter-600.woff2',
   ...['habitos', 'financeiro', 'academia', 'estilo', 'corrida'].map((n) => `img/${n}.webp`),
   ...['icon-192', 'icon-512', 'maskable-512', 'apple-touch-icon'].map((n) => `icons/${n}.png`),

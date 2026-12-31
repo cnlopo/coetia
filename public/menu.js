@@ -4,7 +4,7 @@ function janela(titulo, texto, confirmar) {
   return new Promise((ok) => {
     const d = document.createElement('dialog');
     d.innerHTML = `<form method="dialog"><h2>${titulo}</h2><p>${texto}</p><div>` +
-      (confirmar ? `<button value="">Cancelar</button><button value="sim">${confirmar}</button>` : '<button value="">Fechar</button>') +
+      (confirmar ? `<button value="">Cancelar</button><button value="sim" class="${confirmar}">${confirmar}</button>` : '<button value="">Fechar</button>') +
       '</div></form>';
     d.addEventListener('close', () => { d.remove(); ok(d.returnValue === 'sim'); });
     document.body.append(d);
@@ -58,7 +58,7 @@ const ACOES_MENU = {
     try { await Dados.apagar(); janela('Pronto', 'Os dados foram excluídos.'); }
     catch { janela('Erro', 'Não foi possível excluir os dados.'); }
   },
-  sobre: () => janela('Sobre nós', 'Equipe por trás do Cœtia:<br>Rafael<br>Breno<br>Pedro<br>Claude'),
+  sobre: () => janela('Equipe:', 'Breno Ninin<br>Pedro Marques<br>Rafael Lopo<br>Claude Code'),
 };
 
 function desenharMenu() {
@@ -68,7 +68,7 @@ function desenharMenu() {
       : `<a class="item" href="${WHATSAPP}" target="_blank" rel="noopener">${miolo}</a>`;
   };
   const secao = (titulo, itens) => `<section><h2>${titulo}</h2>${itens}</section>`;
-  return '<h2>Acesso rápido</h2><nav class="rapido">' +
+  return '<h2>Acesso rápido</h2><nav class="rapido">' + `<a href="#/">${icone('inicio')}Início</a>` +
     MODULOS.map(([id, nome]) => `<a href="#/${id}">${icone(id)}${nome}</a>`).join('') + '</nav>' +
     secao('Backup e exportação',
       item('backup', 'backup', 'Backup completo', 'Salve todos os dados em um arquivo') +

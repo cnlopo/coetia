@@ -46,9 +46,9 @@ function faixa() {
 }
 
 function agua(d) {
-  const ml = H.agua[d] || 0, m = meta(d), p = Math.min(100, Math.floor(ml / m * 100)), trava = d > hoje() ? 'disabled' : '';
+  const ml = H.agua[d] || 0, m = meta(d), p = Math.floor(ml / m * 100), trava = d > hoje() ? 'disabled' : '';
   return `<section>${titulo('Consumo de água', `<span><b>${ml}</b> / <b>${m}</b> ml</span>`)}
-  <div class="barra" style="--p:${p}%"><span>${p}%</span><div><span>${p}%</span></div></div>
+  <div class="barra" style="--p:${Math.min(p, 100)}%"><span>${p}%</span><div><span>${p}%</span></div></div>
   <div class="goles">${[250, 500, 700].map((n) => `<button data-h="agua" data-v="${n}" ${trava}>+${n}ml</button>`).join('')}
   <button data-h="zerar" aria-label="Zerar água do dia" ${trava}>${icone('restaurar')}</button></div></section>`;
 }
@@ -89,7 +89,7 @@ function painel() {
 function gerenciar() {
   const grupo = (t, tipo) => `<section>${titulo(t, mais(tipo))}${H.itens.filter((x) => x.tipo === tipo && (tipo === 'dia' ? x.data >= hoje() : !x.fim))
     .map((x) => `<div class="linha"><span>${seguro(x.nome)}${tipo === 'dia' ? ` (${curta(x.data)})` : ''}</span><span><button class="texto" data-h="editar" data-v="${x.id}">Editar</button><button class="texto" data-h="excluir" data-v="${x.id}" aria-label="Excluir">${icone('excluir')}</button></span></div>`).join('') || '<span>Nenhum hábito. Adicione um!</span>'}</section>`;
-  return `<h2>Gerenciar Hábitos</h2><section>${titulo('Meta diária de água', `<button class="texto" data-h="meta">${meta(hoje())} ml · Editar</button>`)}</section>` +
+  return `<h2>Gerenciar Hábitos</h2><section>${titulo('Meta diária de água', `<button class="texto" data-h="meta"><b class="azul">${meta(hoje())} ml</b> · Editar</button>`)}</section>` +
     grupo('Gerais', 'geral') + grupo('Dias de semana', 'semana') + grupo('Final de semana', 'fds') + grupo('Avulsos', 'dia');
 }
 
@@ -157,8 +157,29 @@ document.addEventListener('click', async (e) => {
   desenharHabitos();
 });
 document.addEventListener('change', (e) => {
-  if (e.target.type === 'date' && e.target.value) { sel = e.target.value; desenharHabitos(); }
+  if (location.hash.startsWith('#/habitos') && e.target.type === 'date' && e.target.value && !e.target.closest('dialog')) { sel = e.target.value; desenharHabitos(); }
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && location.hash.startsWith('#/habitos') && H) desenharHabitos();
 });
+
+// As faixas de dias e de meses voltam ao centro após 3s sem toque.
+let esperaFaixa, tocando = false;
+function agendarCentro(faixa) {
+  clearTimeout(esperaFaixa);
+  esperaFaixa = setTimeout(() => {
+    const atual = faixa.querySelector('.hoje');
+    if (tocando || !atual) return;
+    const alvo = Math.round(atual.offsetLeft - (faixa.clientWidth - atual.offsetWidth) / 2);
+    if (Math.abs(faixa.scrollLeft - alvo) > 2) faixa.scrollTo({ left: alvo, behavior: 'smooth' });
+  }, 3000);
+}
+document.addEventListener('scroll', (e) => {
+  if (e.target.classList?.contains('faixa')) agendarCentro(e.target);
+}, true);
+document.addEventListener('touchstart', () => { tocando = true; clearTimeout(esperaFaixa); }, { passive: true });
+['touchend', 'touchcancel'].forEach((t) => document.addEventListener(t, () => {
+  tocando = false;
+  const faixa = document.querySelector('.faixa');
+  if (faixa) agendarCentro(faixa);
+}));
