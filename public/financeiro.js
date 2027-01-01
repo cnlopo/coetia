@@ -190,5 +190,5 @@ document.addEventListener('click', async (e) => {
   desenharFinanceiro();
 });
 document.addEventListener('change', (e) => {
-  if (e.target.type === 'month' && e.target.value) { mesSel = e.target.value; desenharFinanceiro(); }
+  if (location.hash.startsWith('#/financeiro') && e.target.type === 'month' && e.target.value) { mesSel = e.target.value; desenharFinanceiro(); }
 });

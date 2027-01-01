@@ -47,3 +47,4 @@ Apenas o tema escolhido.
 
 ## Fora desta entrega
 Conteúdo do menu, backup e módulos.
+- Ordem dos cards: Hábitos, Financeiro, Academia, Corrida, Anotações (antes "Estilo").

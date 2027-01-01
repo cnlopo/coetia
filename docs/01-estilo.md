@@ -5,7 +5,8 @@
 |---|---|---|
 | Fundo | #FFFFFF | #000000 |
 | Texto e ícones | #000000 | #FFFFFF |
-| Traçados e preenchimentos | #F6F6F6 | #333333 |
+| Preenchimentos | #F6F6F6 | #333333 |
+| Traçados (bordas) | #E0E0E0 | #333333 |
 | Descrições e botões em retângulos | #9F9F9F | #9F9F9F |
 
 Destaques (uso a definir): #2D6EFF, #1B4299, #34A853, #A83438.

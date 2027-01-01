@@ -10,7 +10,7 @@ const ICONES = {
   "financeiro": "boxicons--dollar",
   "inicio": "ant-design--home-outlined",
   "academia": "kineticons--dumbbell",
-  "estilo": "fluent--clothes-hanger-16-filled",
+  "anotacoes": "anotacoes",
   "corrida": "fluent-emoji-high-contrast--running-shoe",
   "backup": "basil--file-upload-outline",
   "restaurar": "akar-icons--history",
@@ -27,8 +27,8 @@ const MODULOS = [
   ['habitos', 'Hábitos', 'center'],
   ['financeiro', 'Financeiro', 'center'],
   ['academia', 'Academia', 'center'],
-  ['estilo', 'Estilo', 'center'],
   ['corrida', 'Corrida', 'center 30%'],
+  ['anotacoes', 'Anotações', 'center'],
 ];
 const $ = (id) => document.getElementById(id);
 let navegou = false;
@@ -57,6 +57,9 @@ function desenhar() {
   } else if (rota === 'financeiro') {
     $('pagina').innerHTML = '';
     abrirFinanceiro(pagina);
+  } else if (rota === 'corrida') {
+    $('pagina').innerHTML = '';
+    abrirCorrida();
   } else if (modulo) {
     $('pagina').innerHTML = `<h2>${modulo[1]}</h2><p>Esta página chega em uma próxima entrega.</p>`;
   } else {
